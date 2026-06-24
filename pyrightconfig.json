@@ -1,0 +1,5 @@
+{
+  "venvPath": "agent_steve",
+  "venv": ".venv",
+  "extraPaths": ["agent_steve/src"]
+}
