@@ -28,3 +28,4 @@ type = "crew"
 venvPath = "."
 venv = ".venv"
 extraPaths = ["src"]
+executionEnvironments = [{ root = "src" }]

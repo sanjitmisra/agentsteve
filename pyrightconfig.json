@@ -1,5 +1,10 @@
 {
   "venvPath": "agent_steve",
   "venv": ".venv",
-  "extraPaths": ["agent_steve/src"]
+  "extraPaths": ["agent_steve/src"],
+  "executionEnvironments": [
+    {
+      "root": "agent_steve/src"
+    }
+  ]
 }

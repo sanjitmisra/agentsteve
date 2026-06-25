@@ -2,6 +2,12 @@ from crewai import Agent, Crew, Process, Task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai.project import CrewBase, agent, crew, task
 
+# from agent_steve.tools.finance_datasource import FmpDataSource
+# from agent_steve.tools.finance_tool import FinancialTool
+
+from agent_steve.datasource.finance_datasource import FmpDataSource
+from agent_steve.tools.finance_tool import FinancialTool
+
 
 @CrewBase
 class AgentSteve():
@@ -9,6 +15,8 @@ class AgentSteve():
 
     agents: list[BaseAgent]
     tasks: list[Task]
+    # agents_config = "config/agents.yaml"
+    # tasks_config = "config/tasks.yaml"
 
     @agent
     def researcher(self) -> Agent:
@@ -24,22 +32,25 @@ class AgentSteve():
             verbose=True
         )
 
+
     @task
     def research_task(self) -> Task:
         return Task(
-            config=self.tasks_config['research_task'], # type: ignore[index]
+            config=self.tasks_config['research_task'],  # type: ignore[index]
+            tools=[FinancialTool(data_source=FmpDataSource())],
         )
 
     @task
     def reporting_task(self) -> Task:
         return Task(
             config=self.tasks_config['reporting_task'], # type: ignore[index]
-            output_file='report.md'
+            output_file='report.md',
         )
 
     @crew
     def crew(self) -> Crew:
         """Creates the AgentSteve crew"""
+        
         return Crew(
             agents=self.agents,
             tasks=self.tasks,
